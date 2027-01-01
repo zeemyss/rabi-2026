@@ -105,7 +105,7 @@ const CONFIG = {
       tilt: "-1.2deg",
     },
     {
-      photo: "assets/grad f6.jpg",
+      photo: "assets/grad f6.JPG",
       placeholderEmoji: "🎉",
       caption: "Graduation 2026",
       date: "2026",
