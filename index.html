@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You for 2026, Rabiatul 💌</title>
+
+  <!-- Google Fonts: Handwritten accent, clean sans-serif, and typewriter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 1) ENTRY GATE -->
+  <section id="entry-gate" class="entry-gate" aria-label="Security Check">
+    <div class="gate-card paper-card">
+      <div class="washi-tape washi-pink"></div>
+      <span class="stamp-badge">VIP CHECK</span>
+      <h1 class="handwritten gate-title">Hold on, bestie!</h1>
+      <p id="gate-question" class="gate-question"></p>
+
+      <div id="gate-options" class="gate-options" role="group" aria-label="Nickname choices"></div>
+
+      <div id="impostor-alert" class="impostor-alert hidden" role="alert" aria-live="polite">
+        <span class="alert-icon">🚨</span>
+        <p id="impostor-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SCRAPBOOK (Revealed after passing Entry Gate) -->
+  <main id="main-content" class="main-content hidden">
+    <!-- HERO -->
+    <header class="hero reveal">
+      <div class="hero-badge" id="hero-badge"></div>
+      <h1 class="handwritten hero-title" id="hero-title"></h1>
+      <p class="hero-subtitle" id="hero-subtitle"></p>
+      <div class="scroll-hint" aria-hidden="true">scroll down ↓</div>
+    </header>
+
+    <!-- 2) ALTER EGO SELECTOR -->
+    <section id="alter-ego" class="section reveal" aria-labelledby="alter-ego-heading">
+      <div class="section-header">
+        <span class="section-tag">Check-in</span>
+        <h2 id="alter-ego-heading" class="handwritten section-title">Sapa ni?</h2>
+        <p class="section-desc">Aku tengah cakap dengan rabi yang mana ni.</p>
+      </div>
+
+      <div id="alter-ego-buttons" class="alter-ego-buttons" role="tablist" aria-label="Alter Ego Selector"></div>
+
+      <div id="alter-ego-note" class="sticky-note hidden" aria-live="polite">
+        <div class="sticky-pin" aria-hidden="true">📌</div>
+        <p id="alter-ego-greeting" class="alter-ego-greeting"></p>
+      </div>
+    </section>
+
+    <!-- 3) 2026 WRAPPED BENTO GRID -->
+    <section id="wrapped-bento" class="section reveal" aria-labelledby="wrapped-heading">
+      <div class="section-header">
+        <span class="section-tag">Friendship Recap</span>
+        <h2 id="wrapped-heading" class="handwritten section-title">Jom kita kenal BFF JEEMY</h2>
+      </div>
+
+      <div id="bento-grid" class="bento-grid"></div>
+    </section>
+
+    <!-- VOICE NOTES -->
+    <section id="voice-notes" class="section reveal" aria-labelledby="voice-notes-heading">
+      <div class="section-header">
+        <span class="section-tag">Voice Notes</span>
+        <h2 id="voice-notes-heading" class="handwritten section-title">ni best ni 🎙️</h2>
+        <p class="section-desc"> HAHAHAAHAH.</p>
+      </div>
+
+      <div id="voice-notes-list" class="voice-notes-list"></div>
+    </section>
+
+    <!-- 4) CLICKABLE POLAROID MEMORY CARDS -->
+    <section id="polaroids" class="section reveal" aria-labelledby="polaroids-heading">
+      <div class="section-header">
+        <span class="section-tag">Core Memories</span>
+        <h2 id="polaroids-heading" class="handwritten section-title">Razeem Poloroid</h2>
+        <p class="section-desc">ce tekan gambar tu. ada notes skit 😊</p>
+      </div>
+
+      <div id="polaroid-grid" class="polaroid-grid"></div>
+    </section>
+
+    <!-- 5) 3-QUESTION FRIENDSHIP QUIZ -->
+    <section id="quiz" class="section reveal" aria-labelledby="quiz-heading">
+      <div class="section-header">
+        <span class="section-tag">Pop Quiz</span>
+        <h2 id="quiz-heading" class="handwritten section-title">Bestie Memory Test</h2>
+        <p class="section-desc">refresh kalau nk jawab lagi</p>
+      </div>
+
+      <div id="quiz-container" class="quiz-container"></div>
+
+      <div id="quiz-summary" class="paper-card quiz-summary hidden" aria-live="polite">
+        <h3 class="handwritten quiz-summary-title" id="quiz-summary-title"></h3>
+        <p id="quiz-summary-text"></p>
+      </div>
+    </section>
+
+    <!-- 6) CLICKABLE SEALED ENVELOPE & TYPEWRITER LETTER -->
+    <section id="envelope-section" class="section reveal" aria-labelledby="envelope-heading">
+      <div class="section-header">
+        <span class="section-tag">A Little Note</span>
+        <h2 id="envelope-heading" class="handwritten section-title">Satu Lagi...</h2>
+        <p class="section-desc">tekan seal tu, sblum tu prepare tissue ahahah.</p>
+      </div>
+
+      <div class="envelope-stage">
+        <button
+          id="envelope-trigger"
+          class="envelope-wrapper"
+          type="button"
+          aria-expanded="false"
+          aria-label="Open sealed envelope addressed to Rabiatul"
+        >
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-preview">
+            <span class="handwritten">For you ♡</span>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">♡</div>
+          <div class="envelope-address">
+            <span class="address-label">TO:</span>
+            <span id="envelope-recipient" class="handwritten address-name">Rabiatul</span>
+          </div>
+        </button>
+
+        <div id="envelope-password-box" class="paper-card envelope-password-card hidden" aria-live="polite">
+          <p id="envelope-password-prompt" class="envelope-password-prompt"></p>
+          <form id="envelope-password-form" class="envelope-password-form">
+            <input
+              id="envelope-password-input"
+              class="envelope-password-input"
+              type="password"
+              autocomplete="off"
+              required
+            />
+            <button id="envelope-password-btn" class="envelope-password-btn" type="submit"></button>
+          </form>
+          <p id="envelope-password-error" class="envelope-password-error hidden" role="alert"></p>
+        </div>
+
+        <article id="letter-card" class="letter-paper hidden" aria-live="polite">
+          <div class="washi-tape washi-sage"></div>
+          <div class="letter-header">
+            <span class="letter-date">December 2026</span>
+            <button id="skip-typewriter" class="skip-btn" type="button">Read all</button>
+          </div>
+          <div id="letter-body" class="letter-body"></div>
+          <p id="letter-signoff" class="handwritten letter-signoff hidden"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7) 2027 FRIENDSHIP RENEWAL PROMPT -->
+    <section id="renewal-section" class="section reveal" aria-labelledby="renewal-heading">
+      <div class="paper-card renewal-card">
+        <div class="washi-tape washi-yellow"></div>
+        <span class="section-tag">Contract Renewal</span>
+        <h2 id="renewal-heading" class="handwritten renewal-title"></h2>
+        <p class="renewal-sub" id="renewal-sub"></p>
+
+        <div id="renewal-arena" class="renewal-arena">
+          <button id="btn-yes" class="btn btn-yes" type="button"></button>
+          <button id="btn-no" class="btn btn-no" type="button"></button>
+        </div>
+
+        <p id="dodge-hint" class="dodge-hint" aria-live="polite"></p>
+
+        <div id="renewal-confirmed" class="renewal-confirmed hidden" aria-live="polite">
+          <div class="confirmed-emoji">🎉💖🥂</div>
+          <h3 id="confirmed-title" class="handwritten"></h3>
+          <p id="confirmed-body"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="scrapbook-footer">
+      <p class="handwritten">Made with too much love &amp; laugh HHAHAHA · 2026</p>
+    </footer>
+  </main>
+
+  <!-- canvas-confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
